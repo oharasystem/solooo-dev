@@ -28,15 +28,15 @@ export default function PrivacyPage() {
         <section>
           <h2 className="text-xl font-bold text-slate-900 mb-4 pb-2 border-b border-gray-100">2. 広告の配信について</h2>
           <p>
-            当サイトでは、第三者配信事業者（Google）がCookie（クッキー）を使用して、ユーザーが当サイトや他のサイトに過去にアクセスした際の情報に基づいて広告を配信します。
+            当サービスでは、Google AdSense / Google AdMob 等の第三者配信事業者が Cookie（クッキー）や広告ID（IDFA / AAID）を使用して、ユーザーが当サービスや他のサイト・アプリにアクセスした際の情報に基づいて広告を配信する場合があります。
             <br />
-            Googleが広告Cookieを使用することにより、ユーザーが当サイトや他のサイトにアクセスした際の情報に基づいて、Googleやそのパートナーが適切な広告をユーザーに表示できます。
+            Googleが広告Cookieや広告IDを使用することにより、ユーザーが当サービスや他のサイト・アプリにアクセスした際の情報に基づいて、Googleやそのパートナーが適切な広告をユーザーに表示できます。
             <br />
             ユーザーは、
             <a href="https://adssettings.google.com/authenticated" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
               広告設定
             </a>
-            でパーソナライズ広告を無効にできます（または、
+            や端末のプライバシー設定でパーソナライズ広告を無効にできます（または、
             <a href="https://www.aboutads.info/choices" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
               www.aboutads.info
             </a>
@@ -74,7 +74,18 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="text-xl font-bold text-slate-900 mb-4 pb-2 border-b border-gray-100">6. お問い合わせ</h2>
+          <h2 className="text-xl font-bold text-slate-900 mb-4 pb-2 border-b border-gray-100">6. 個人情報の開示・訂正・削除について</h2>
+          <p>
+            ご本人から個人情報の開示、訂正、追加、削除または利用停止のご希望があった場合には、ご本人であることを確認のうえ、速やかに対応いたします。お問い合わせ窓口（
+            <a href={`mailto:${businessInfo.email}`} className="text-blue-600 hover:underline">
+              {businessInfo.email}
+            </a>
+            ）までご連絡ください。
+          </p>
+        </section>
+
+        <section>
+          <h2 className="text-xl font-bold text-slate-900 mb-4 pb-2 border-b border-gray-100">7. お問い合わせ</h2>
           <p className="mb-4">
             当サービスの個人情報の取扱に関するお問い合わせは、下記までご連絡ください。
           </p>
