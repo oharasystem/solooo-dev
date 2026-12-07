@@ -2,6 +2,15 @@ import { Product } from '@/types/product';
 
 export const products: Product[] = [
   {
+    id: 'sauny-mobile',
+    title: 'Sauny（モバイルアプリ版）',
+    description: 'サ活記録サービス「Sauny」のiOS / Android向けネイティブアプリ版。現在開発中で、App Store および Google Play でのリリースを予定しています。オフラインでの記録やスマートフォンならではの操作性で、サウナ施設ですぐに「ととのい」を記録できます。',
+    url: 'https://sauny.solooo.dev/',
+    status: 'development',
+    tags: ['Flutter', 'iOS', 'Android', 'Hono', 'Cloudflare D1'],
+    isFeatured: true,
+  },
+  {
     id: 'sauny',
     title: 'Sauny',
     description: 'サウナ愛好家のためのモバイルサ活記録アプリ。温度感まで伝わるこだわりのUIデザインで、日々のルーティンから「ととのい」の履歴まで美しく記録します。',

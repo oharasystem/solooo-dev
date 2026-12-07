@@ -1,0 +1,16 @@
+export const businessInfo = {
+  tradeName: 'solooo',
+  representative: '大原 朋也（Ohara Tomoya）',
+  representativeJa: '大原 朋也',
+  representativeEn: 'Ohara Tomoya',
+  businessType: '個人事業主',
+  postalCode: '160-0022',
+  addressJa: '〒160-0022 東京都新宿区新宿1-36-2新宿第七葉山ビル3階',
+  addressEn: 'Shinjuku Dai-7 Hayama Bldg. 3F, 1-36-2 Shinjuku, Shinjuku-ku, Tokyo 160-0022, Japan',
+  phone: '070-2011-8333',
+  phoneIntl: '+81-70-2011-8333',
+  phoneDisplay: '070-2011-8333 (+81-70-2011-8333)',
+  email: 'contact@solooo.dev',
+  websiteUrl: 'https://solooo.dev',
+  businessDescription: 'モバイルアプリケーション・Webサービスの企画・開発・運営、ソフトウェア受託開発',
+} as const;

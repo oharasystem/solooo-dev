@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import { ExternalLink, Award, Code2, Rocket, Heart, Coffee } from 'lucide-react';
+import Link from 'next/link';
+import { ExternalLink, Award, Code2, Rocket, Heart, Building2 } from 'lucide-react';
+import { businessInfo as biz } from '@/data/business';
 
 export const metadata: Metadata = {
-  title: 'プロフィール',
-  description: 'solooo.devの開発者プロフィールと事業情報。飲食業界からITエンジニアへ転身し、現在は40歳までの起業を目指し「資産としてのプロダクト開発」に挑戦しています。',
+  title: 'プロフィール・事業者情報',
+  description: '個人事業主 solooo（代表：大原 朋也）の事業者情報および開発者プロフィール。モバイルアプリケーション・Webサービスの企画・開発・運営、ソフトウェア受託開発を行っています。',
 };
 
 const techStack = [
@@ -23,11 +25,36 @@ const techStack = [
   'React 19',
 ];
 
-const businessInfo = [
-  { label: '屋号', value: 'Ohara System (大原システム)' },
-  { label: '事業形態', value: '個人事業主' },
-  { label: '事業内容', value: 'Webサービス開発、GIS開発、技術コンサルティング' },
-  { label: '所在地', value: '東京都' },
+const businessRows = [
+  { label: '屋号（組織名）', value: biz.tradeName },
+  { label: '代表者氏名', value: biz.representative },
+  { label: '事業形態', value: biz.businessType },
+  {
+    label: '所在地',
+    value: (
+      <div className="space-y-1">
+        <p>{biz.addressJa}</p>
+        <p className="text-xs text-slate-500">{biz.addressEn}</p>
+      </div>
+    ),
+  },
+  {
+    label: '電話番号',
+    value: (
+      <a href={`tel:${biz.phoneIntl}`} className="hover:text-blue-600 transition-colors">
+        {biz.phoneDisplay}
+      </a>
+    ),
+  },
+  {
+    label: 'メールアドレス',
+    value: (
+      <a href={`mailto:${biz.email}`} className="text-blue-600 hover:underline">
+        {biz.email}
+      </a>
+    ),
+  },
+  { label: '事業内容', value: biz.businessDescription },
 ];
 
 const certifications = [
@@ -56,22 +83,22 @@ export default function AboutPage() {
       {/* Hero Section */}
       <section className="text-center space-y-4">
         <h1 className="text-4xl font-extrabold text-slate-900 tracking-tight">Go Solo. Make Waves.</h1>
-        <p className="text-xl text-slate-600 font-medium">Ohara System / solooo.dev</p>
+        <p className="text-xl text-slate-600 font-medium">{biz.tradeName} / solooo.dev</p>
       </section>
 
       {/* Story Section */}
       <section className="space-y-6">
         <div className="flex items-center gap-2 text-slate-900 border-b border-slate-100 pb-2">
           <Rocket className="w-6 h-6 text-blue-600" />
-          <h2 className="text-2xl font-bold">40歳での起業を目指す、フルスタックの造船所</h2>
+          <h2 className="text-2xl font-bold">モバイルアプリ・Webサービスを手掛けるソフトウェア開発拠点</h2>
         </div>
         <div className="text-gray-700 leading-relaxed space-y-4">
           <p>
-            26歳で飲食業界からITエンジニアへ転身。以来、SES、受託開発（GIS）を経て、現在は教育系B2Cサービスのフルスタックエンジニアとして、設計から開発、インフラ、リーダー業務まで幅広く担っています。
+            26歳で飲食業界からITエンジニアへ転身。SES、受託開発（GIS）、教育系B2Cサービスのフルスタックエンジニアとして、設計から開発、インフラ構築、リーダー業務まで幅広く経験を積んできました。
           </p>
           <p>
-            私の目標は明確です。40歳までに自らの手で起業すること。
-            家族を支える責任を果たしながら、その夢を現実にするための手段として、現在は副業と個人開発という形で「小さく、しかし確実に」歩みを進めています。
+            現在は個人事業主（屋号：{biz.tradeName}）として、モバイルアプリケーションおよびWebサービスの企画・開発・運営、ならびにソフトウェア受託開発事業を展開しています。
+            小さく迅速に検証しながら、長く使い続けられる「資産」としてのプロダクトづくりに取り組んでいます。
           </p>
         </div>
       </section>
@@ -179,14 +206,19 @@ export default function AboutPage() {
       </section>
 
       {/* Business Info Section */}
-      <section className="space-y-6">
-        <div className="flex items-center gap-2 text-slate-900 border-b border-slate-100 pb-2">
-          <Coffee className="w-6 h-6 text-slate-600" />
-          <h2 className="text-2xl font-bold">事業情報 & ライフ</h2>
+      <section id="business-info" className="space-y-6">
+        <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+          <div className="flex items-center gap-2 text-slate-900">
+            <Building2 className="w-6 h-6 text-slate-600" />
+            <h2 className="text-2xl font-bold">事業者情報</h2>
+          </div>
+          <Link href="/legal" className="text-sm font-medium text-blue-600 hover:underline">
+            特定商取引法に基づく表記 →
+          </Link>
         </div>
         <div className="bg-white border border-slate-200 rounded-lg overflow-hidden shadow-sm">
           <dl className="divide-y divide-slate-200">
-            {businessInfo.map((item) => (
+            {businessRows.map((item) => (
               <div key={item.label} className="grid grid-cols-1 sm:grid-cols-3 gap-4 px-6 py-4 hover:bg-slate-50 transition-colors">
                 <dt className="text-sm font-semibold text-slate-900">{item.label}</dt>
                 <dd className="text-sm text-slate-600 sm:col-span-2">{item.value}</dd>

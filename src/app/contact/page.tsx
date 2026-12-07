@@ -2,10 +2,11 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { Mail, MessageSquare, Code, Map, ShieldCheck, Clock } from 'lucide-react';
 import ContactCard from '@/components/ContactCard';
+import { businessInfo } from '@/data/business';
 
 export const metadata: Metadata = {
   title: 'お問い合わせ',
-  description: 'solooo.devへのお問い合わせ。Webサービス開発、GIS開発のご依頼、技術的なご相談はこちらから。',
+  description: 'solooo（solooo.dev）へのお問い合わせ。モバイルアプリ開発、Webサービス開発、ソフトウェア受託開発のご依頼・ご相談はこちらから。',
 };
 
 const inquiryTypes = [
@@ -66,8 +67,8 @@ export default function ContactPage() {
           <ContactCard
             icon={<Mail size={24} />}
             label="Email"
-            value="contact@solooo.dev"
-            href="mailto:contact@solooo.dev"
+            value={businessInfo.email}
+            href={`mailto:${businessInfo.email}`}
             isEmail={true}
           />
           <ContactCard

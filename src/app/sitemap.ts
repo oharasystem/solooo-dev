@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/about',
     '/contact',
     '/privacy',
+    '/legal',
   ].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),
