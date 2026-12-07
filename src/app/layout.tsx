@@ -23,8 +23,8 @@ export const metadata: Metadata = {
     default: 'solooo.dev - Go Solo. Make Waves.',
   },
   description:
-    'Go Solo. Make Waves. solooo.devは、個人の機動力でユニークな価値を次々と送り出す、Webサービス開発・運用拠点（Shipyard）です。',
-  keywords: ['Webサービス', '個人開発', 'Next.js', 'Cloudflare', 'solooo'],
+    'Go Solo. Make Waves. solooo（solooo.dev）は、モバイルアプリケーション・Webサービスの企画・開発・運営、ソフトウェア受託開発を行う開発拠点です。',
+  keywords: ['モバイルアプリ開発', 'Webサービス', '個人事業主', 'Next.js', 'Flutter', 'Cloudflare', 'solooo'],
   icons: {
     icon: '/icon.svg',
     apple: '/icon.svg',
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
       default: 'solooo.dev - Go Solo. Make Waves.',
     },
     description:
-      'Go Solo. Make Waves. solooo.devは、個人の機動力でユニークな価値を次々と送り出す、Webサービス開発・運用拠点（Shipyard）です。',
+      'Go Solo. Make Waves. solooo（solooo.dev）は、モバイルアプリケーション・Webサービスの企画・開発・運営、ソフトウェア受託開発を行う開発拠点です。',
     siteName: 'solooo.dev',
     locale: 'ja_JP',
     type: 'website',
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
       default: 'solooo.dev - Go Solo. Make Waves.',
     },
     description:
-      'Go Solo. Make Waves. solooo.devは、個人の機動力でユニークな価値を次々と送り出す、Webサービス開発・運用拠点（Shipyard）です。',
+      'Go Solo. Make Waves. solooo（solooo.dev）は、モバイルアプリケーション・Webサービスの企画・開発・運営、ソフトウェア受託開発を行う開発拠点です。',
     creator: '@solooo_dev',
     site: '@solooo_dev',
     images: ['/ogp.png'],
@@ -144,12 +144,13 @@ export default function RootLayout({
                 <h3 className="text-slate-900 font-bold text-sm">Policies</h3>
                 <nav className="flex flex-col space-y-4 text-slate-500 text-sm">
                   <Link href="/privacy" className="hover:text-blue-600 transition-colors">プライバシーポリシー</Link>
+                  <Link href="/legal" className="hover:text-blue-600 transition-colors">特定商取引法に基づく表記</Link>
                 </nav>
               </div>
             </div>
 
             <div className="pt-10 border-t border-slate-50 text-center">
-              <p className="text-slate-400 text-xs">© 2026 solooo.dev.</p>
+              <p className="text-slate-400 text-xs">© 2026 solooo</p>
             </div>
           </div>
         </footer>
